@@ -299,6 +299,8 @@ est un avertissement, réservé aux conducteurs actifs, comme la page Alertes.
 - Le service worker (`static/sw.js`, servi en `/sw.js`, #180) ne garde en cache que la page
   « Pas de réseau » et les fichiers de la charte qu'elle affiche, jamais une page avec des
   données ; il ne touche ni aux formulaires ni à l'API, et demande toujours le réseau d'abord.
+  Un échec du réseau, ou une réponse 502 ou 504 (celle d'un relais devant un serveur arrêté,
+  que l'application ne renvoie jamais), fait servir la copie en cache (#193).
   Son cache porte l'empreinte des fichiers embarqués : une mise à jour du serveur le remplace.
 - Chaque écriture réussie (`POST`, `PUT`, `DELETE` hors connexion, redirection pour une page,
   `2xx` pour l'API) laisse une ligne de journal avec l'identifiant de connexion, la méthode, le
